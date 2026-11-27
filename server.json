@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fps-act5-lab/solana-objective-gates",
+  "title": "Solana Objective Market & Structure Gates",
+  "description": "Read-only Solana token structure, DEX flow anomaly, and market timing telemetry (As-Is).",
+  "version": "1.0.0",
+  "websiteUrl": "https://fps-rebirth-act5-gates.fps-act5-lab.workers.dev/docs",
+  "repository": {
+    "url": "https://github.com/fps-act5-lab/solana-objective-gates-mcp",
+    "source": "github",
+    "id": "1474755681"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fps-rebirth-act5-gates.fps-act5-lab.workers.dev/mcp"
+    }
+  ]
+}
