@@ -64,6 +64,8 @@ Example token (`BONK`: `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`):
 - `GET` https://fps-rebirth-act5-gates.fps-act5-lab.workers.dev/terms
 - `GET` https://fps-rebirth-act5-gates.fps-act5-lab.workers.dev/health
 
+> **Note for Python `urllib` clients**: Pass a custom `User-Agent` header (e.g., `User-Agent: my-agent/1.0`) to avoid Cloudflare default bot filtering.
+
 ---
 
 ## 概要（日本語）
