@@ -1,4 +1,5 @@
 # Solana Objective Market & Structure Gates (MCP & REST)
+[![Solana Objective Market & Structure Gates MCP connector](https://glama.ai/mcp/connectors/io.github.fps-act5-lab/solana-objective-gates/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.fps-act5-lab/solana-objective-gates)
 
 Free, zero-auth, read-only **Streamable HTTP MCP (`2025-06-18`)** server and **REST JSON Telemetry API** for objective Solana SPL / Token-2022 structural risk checks, DEX liquidity and flow anomaly detection, and cross-exchange market timing context.
 
