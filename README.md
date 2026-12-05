@@ -15,7 +15,25 @@ Free, zero-auth, read-only **Streamable HTTP MCP (`2025-06-18`)** server and **R
 
 ---
 
-## Quick Start (Remote MCP Client Config)
+## Why This Server?
+
+- **Full 5-Gate Report, 100% Free & Unlimited**: No API key, no signup, no daily quota, and no truncated preview tier.
+- **Dynamic DEX Order-Flow Anomaly Detection (Gate 3)**: Computes 5m/1h buy-sell ratios, panic dumps, USD 30 micro-volume bot trade size, and 24h wash turnover alongside static Token-2022/LP/Sybil flags.
+- **Machine-Readable MCP Contracts**: Every tool ships with `outputSchema`, `structuredContent`, and `readOnlyHint: true`.
+- **3-Tier DEX Fallback & Honest Upstream Status**: Automatically fails over across DexScreener -> Jupiter Lite -> GeckoTerminal and marks upstream rate limits as `UPSTREAM_UNAVAILABLE` rather than mislabeling `COLLAPSED`.
+- **JST Drought Timing & JPY Basis (Gate 4)**: Reports JST liquidity drought hours, Fear & Greed, global spot prices, and bitbank JPY parity basis (bps).
+
+---
+
+## Quick Start (Remote MCP & REST)
+
+### Claude Code (1-Line CLI)
+
+```bash
+claude mcp add --transport http solana-objective-gates https://fps-rebirth-act5-gates.fps-act5-lab.workers.dev/mcp
+```
+
+### Cursor / Claude Desktop (`mcpServers` JSON)
 
 Connect directly to the hosted stateless Streamable HTTP endpoint (no local install, no API key required):
 
@@ -35,6 +53,50 @@ Connect directly to the hosted stateless Streamable HTTP endpoint (no local inst
 curl -sS -X POST https://fps-rebirth-act5-gates.fps-act5-lab.workers.dev/mcp \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
+```
+
+### Python `urllib` Example (Custom `User-Agent`)
+
+```python
+import json, urllib.request
+
+req = urllib.request.Request(
+    "https://fps-rebirth-act5-gates.fps-act5-lab.workers.dev/v1/gates/composite/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    headers={"User-Agent": "my-agent/1.0"},
+)
+with urllib.request.urlopen(req, timeout=15) as r:
+    print(json.loads(r.read())["triggered_flags"])
+```
+
+---
+
+## Sample Composite JSON Output
+
+```json
+{
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "snapshot": {
+    "dex_source": "dexscreener",
+    "liquidity_usd": 213280.65,
+    "liquidity_status": "REPORTED"
+  },
+  "structure": {
+    "structural_risk_band": "LOW",
+    "sybil_dispersion_flag": false
+  },
+  "flow": {
+    "buy_sell_ratio_m5": 1.42,
+    "micro_volume_bot_flag": false,
+    "wash_turnover_flag": false
+  },
+  "timing": {
+    "jst_hour": 19,
+    "is_jst_liquidity_drought": false,
+    "spot_price_source": "kraken",
+    "implied_btc_usdjpy": 159.79
+  },
+  "triggered_flags": []
+}
 ```
 
 ---
